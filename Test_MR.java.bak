@@ -15,12 +15,15 @@ class A1
 	void m2(int a){
 		System.out.println("A1 m2(int PM)"+a);
 	}
+	
 	A1(){
 		System.out.println("A1 NPC ");
 	}
 	A1(int a){
 		System.out.println("A1 IPC a :"+a);
 	}
+	
+	
 	
 }
 
@@ -34,6 +37,19 @@ interface Abc1
 interface Abc2
 {
 	void abc(int a);
+}
+
+@FunctionalInterface
+interface Abc3
+{
+	void abc(String s);
+}
+
+
+@FunctionalInterface
+interface Abc4
+{
+	String m3(); //return type related
 }
 
 class Test_MR 
@@ -73,11 +89,41 @@ class Test_MR
 		System.out.println();
 		//=======================================
 		 
+		 System.out.println("Execute  the parameterised non static m2() from A1 class");
 		 Abc2 a8 =a ->new A1().m2(a);
 		 a8.abc(30);
 		 
 		 Abc2 a9=new A1()::m2;
 		 a9.abc(40);//call the non static parameterized m2 method from A1 class
+		 //===================
+		 System.out.println("Constructor");
+		 
+		 Abc1 a10 =()->{new A1();};
+		 a10.abc();//call the no param ctor from A1 class
+		 
+		 
+		 Abc2 a11 =(a)->{new A1(a);};
+		 a11.abc(50);
+		 
+		 Abc2 a12 = A1::new;
+		 a12.abc(12);
+		 //=======================
+		 System.out.println();
+		 Abc3 a13 = (s)->{System.out.println(s);};
+		 a13.abc("vaibhav");
+		 
+		 Abc3 a14 =System.out::println;
+		 a14.abc("vaibhav"); //pass vaibhav as arg to abc of a14 and a14 receive the arg and the same arg give to println and print this o/p vaibhav
+		 
+		 System.out.println();
+		 
+		 Abc4 a15 =()->{return "VAIBHAV".toLower Case();};
+		 a15.m3();
+		 String res =a15.m3();
+		 System.out.println(res);
+		 
+		 Abc4 a16 ="vaibhav"::toUpperCase;
+		 System.out.println(a16.m3());
 		
 	}
 }

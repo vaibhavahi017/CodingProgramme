@@ -1,0 +1,17 @@
+import java.util.*;
+import java.util.stream.*;
+
+public class MaxNumber {
+    public static void main(String[] args) {
+
+        List<Integer> list =
+            Arrays.asList(10, 20, 30, 40);
+
+      //  int max =list.stream().max(Integer::compareTo).get();
+	//	System.out.println(max);
+		
+		int min =list.stream().min(Integer::compareTo).get();
+		System.out.println(min);
+
+    }
+}
